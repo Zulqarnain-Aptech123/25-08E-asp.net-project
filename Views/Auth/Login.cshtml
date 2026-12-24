@@ -1,0 +1,62 @@
+﻿@using MyWebApp.Dto
+@model UserDto
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+           
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Login Form</h3>
+                </div>
+
+                <div class="card-body">
+
+                  
+                    <form asp-action="LoginUser">
+
+                   
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email"
+                                   class="form-control"
+                                   placeholder="Enter email"
+                                   name="Email"
+                                   asp-for="Email"
+                                   required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password"
+                                   class="form-control"
+                                   placeholder="Enter password"
+                                   name="Password"
+                                   asp-for="Password"
+                                   required>
+                        </div>
+                        <div>@ViewBag.SuccessMessage</div>
+                        <div>@ViewBag.ErrorMessage</div>
+                        <!-- Login Button -->
+                        <div class="d-grid">
+                            <input type="submit" class="btn btn-primary" value="Login" />
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center">
+                    Don't have an account?
+                    <a asp-action="Register">Register</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

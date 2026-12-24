@@ -1,0 +1,71 @@
+﻿@using MyWebApp.Dto
+@model UserDto 
+
+<div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+
+                <div class="card shadow">
+
+                    <div class="card-header bg-success text-white text-center">
+                        <h3>Register Form</h3>
+                    </div>
+
+                    <div class="card-body">
+
+                        <form asp-action="CreateUser">
+
+
+                            <!-- Username -->
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text"
+                                       class="form-control"
+                                       name="username"
+                                       asp-for="Username"
+                                       placeholder="Enter username"
+                                       required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email"
+                                       class="form-control"
+                                       name="email"
+                                       asp-for="Email"
+                                       placeholder="Enter email"
+                                       required>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password"
+                                       class="form-control"
+                                       name="password"
+                                       asp-for="Password"
+                                       placeholder="Enter password"
+                                       required>
+                            </div>
+
+                           
+
+                            <!-- Register Button -->
+                            <div class="d-grid">
+                                <input type="submit" class="btn btn-success" value="Register" />
+                            </div>
+
+                        </form>
+                        <div>@ViewBag.ErrorMessage</div>
+                    </div>
+                    <div class="card-footer text-center">
+                        Already have an account?
+                        <a asp-action="Login">Login</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
