@@ -1,13 +1,15 @@
-﻿<!-- Product Management -->
+﻿@using MyWebApp.Dto
+@model List<ProductDto>
+<!-- Product Management -->
 <div class="container mt-5">
 
     <!-- Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3>Product Management</h3>
 
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal">
+        <a class="btn btn-primary" data-bs-target="#productModal" asp-action="ProductForm">
             + Add Product
-        </button>
+        </a>
     </div>
 
     <!-- Product Table -->
@@ -18,7 +20,6 @@
 
                 <thead class="table-dark">
                     <tr>
-                        <th>#</th>
                         <th>Product Name</th>
                         <th>Product Description</th>
                         <th>Product Price</th>
@@ -28,41 +29,26 @@
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Samsung Mobile</td>
-                        <td>Samsung Galaxy Smartphone</td>
-                        <td>50000</td>
-                        <td>128GB, Black</td>
-                        <td>
-                            <button class="btn btn-success btn-sm">Update</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td>Dell Laptop</td>
-                        <td>Dell Core i5 Laptop</td>
-                        <td>120000</td>
-                        <td>8GB RAM, 512GB SSD</td>
-                        <td>
-                            <button class="btn btn-success btn-sm">Update</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>3</td>
-                        <td>Apple iPhone</td>
-                        <td>Apple iPhone Smartphone</td>
-                        <td>250000</td>
-                        <td>256GB, White</td>
-                        <td>
-                            <button class="btn btn-success btn-sm">Update</button>
-                            <button class="btn btn-danger btn-sm">Delete</button>
-                        </td>
-                    </tr>
+                    @if (Model.Count > 0)
+                    {
+                        foreach (var product in Model)
+                        {
+                            <tr>
+                                <td>@product.ProductName</td>
+                                <td>@product.ProductDescription</td>
+                                <td>@product.ProductPrice</td>
+                                <td>@product.ProductVariation</td>
+                                <td>
+                                    <button class="btn btn-success btn-sm">Update</button>
+                                    <button class="btn btn-danger btn-sm">Delete</button>
+                                    </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>No Products are Available</tr>
+                    }
                 </tbody>
 
             </table>
