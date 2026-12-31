@@ -10,7 +10,7 @@
             <div class="mb-3">
                 <label class="form-label">Product Name</label>
                 <input type="text" class="form-control" name="ProductName" asp-for="ProductName"
-                       placeholder="Enter product name" required>
+                       placeholder="Enter product  name" required>
             </div>
 
             <!-- Product Description -->
@@ -30,13 +30,9 @@
             <!-- Product Variation -->
             <div class="mb-3">
                 <label class="form-label">Product Variation</label>
-                <select class="form-select" asp-for="ProductVariation" name="ProductVariation" required>
-                    <option value="">Select Variation</option>
-                    <option value="35">35</option>
-                    <option value="38">38</option>
-                    <option value="40">40</option>
-                    <option value="42">42</option>
-                </select>
+                <input type="text" class="form-control" required
+                    asp-for="ProductVariation" name="ProductVariation"
+                value="" placeholder="Product Variation" />
             </div>
 
             <!-- Buttons -->

@@ -39,15 +39,17 @@
                                 <td>@product.ProductPrice</td>
                                 <td>@product.ProductVariation</td>
                                 <td>
-                                    <button class="btn btn-success btn-sm">Update</button>
-                                    <button class="btn btn-danger btn-sm">Delete</button>
+                                    <a class="btn btn-success btn-sm" asp-action="UpdateProductForm">Update</a>
+                                    <a asp-action="DeleteProduct" asp-route-productid="@product.ProductId" class="btn btn-danger btn-sm">Delete</a>
                                     </td>
                             </tr>
                         }
                     }
                     else
                     {
-                        <tr>No Products are Available</tr>
+                        <tr>
+                            <td colspan="4">No Products are Available</td>
+                        </tr>
                     }
                 </tbody>
 

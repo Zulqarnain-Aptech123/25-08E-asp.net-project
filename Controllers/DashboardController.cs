@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MyWebApp.Data;
 using MyWebApp.Dto;
 
@@ -42,6 +43,16 @@ namespace MyWebApp.Controllers
             return RedirectToAction("Index");
         }
 
-
+        public async Task<IActionResult> DeleteProduct(int productid)
+        {
+            var product = await context.Products.FirstOrDefaultAsync(x => x.ProductId == productid);
+            context.Products.Remove(product);
+            await context.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
+        public IActionResult UpdateProductForm()
+        {
+            return View();
+        }
     }
 }
